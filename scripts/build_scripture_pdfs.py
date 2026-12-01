@@ -55,6 +55,10 @@ GUIDE_NOTICE = (
     "이 안내서는 AI가 정리한 것입니다. 사경하는 방법과 예법은 절과 스승에 따라 "
     "다를 수 있으니, 다니는 절의 안내가 있다면 그것을 먼저 따르세요."
 )
+HISTORY_NOTICE = (
+    "이 안내서는 AI가 정리한 것입니다. 연대와 기원은 학설에 따라 다를 수 있으며, "
+    "전승과 학계의 견해가 갈리는 곳은 본문에 밝혀 두었습니다."
+)
 
 
 @dataclass(frozen=True)
@@ -263,6 +267,24 @@ BOOKS = (
         kicker="불교 경전 쓰기 안내",
         badge=GUIDE_BADGE,
         notice=GUIDE_NOTICE,
+    ),
+    Book(
+        key="불교역사",
+        source=ROOT / "불교_경전" / "불교_역사.md",
+        output=OUTPUT_DIR / "불교_역사.pdf",
+        title="불교의 역사",
+        subtitle="석가모니 이후 2,500년의 흐름과 경전",
+        running_title="불교의 역사",
+        cover_text="自燈明 法燈明",
+        paper_size="A4",
+        footer_text="인도·남방·동아시아·티베트의 흐름\n삼장과 대승 경전·논서 정리",
+        cover_palette="earth",
+        cover_motif="rays",
+        cover_hanja="佛敎史",
+        cover_mark="法燈",
+        kicker="불교 역사 안내",
+        badge=GUIDE_BADGE,
+        notice=HISTORY_NOTICE,
     ),
 )
 
