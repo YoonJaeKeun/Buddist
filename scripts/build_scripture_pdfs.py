@@ -59,6 +59,10 @@ HISTORY_NOTICE = (
     "이 안내서는 AI가 정리한 것입니다. 연대와 기원은 학설에 따라 다를 수 있으며, "
     "전승과 학계의 견해가 갈리는 곳은 본문에 밝혀 두었습니다."
 )
+READING_NOTICE = (
+    "이 안내서는 AI가 정리한 것입니다. 읽는 순서는 하나의 제안일 뿐 정답이 아니며, "
+    "번역본 정보는 판이 바뀔 수 있으니 구하기 전에 다시 확인하세요."
+)
 
 
 @dataclass(frozen=True)
@@ -285,6 +289,24 @@ BOOKS = (
         kicker="불교 역사 안내",
         badge=GUIDE_BADGE,
         notice=HISTORY_NOTICE,
+    ),
+    Book(
+        key="경전읽기",
+        source=ROOT / "불교_경전" / "경전_읽기_안내.md",
+        output=OUTPUT_DIR / "경전_읽기_안내.pdf",
+        title="불교 경전 읽기 안내",
+        subtitle="어떤 경을, 어떤 순서로, 어떻게 읽을까",
+        running_title="불교 경전 읽기 안내",
+        cover_text="聞思修",
+        paper_size="A4",
+        footer_text="입문에서 화엄·선까지 일곱 단계\n경전 소개 · 읽는 요령 · 번역본 고르기",
+        cover_palette="grounds",
+        cover_motif="terraces",
+        cover_hanja="讀經",
+        cover_mark="讀經",
+        kicker="불교 경전 읽기 안내",
+        badge=GUIDE_BADGE,
+        notice=READING_NOTICE,
     ),
 )
 
