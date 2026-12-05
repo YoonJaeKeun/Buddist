@@ -28,11 +28,14 @@ EDGE_CANDIDATES = (
     Path("/mnt/c/Program Files/Microsoft/Edge/Application/msedge.exe"),
     Path("C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe"),
     Path("C:/Program Files/Microsoft/Edge/Application/msedge.exe"),
+    # macOS: Edge if installed, otherwise Chrome (same Chromium print engine).
+    Path("/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge"),
+    Path("/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"),
 )
 
 
 def find_edge() -> Path:
-    """Locate Microsoft Edge under WSL or under native Windows Python."""
+    """Locate Microsoft Edge under WSL or Windows, or Edge/Chrome on macOS."""
     for candidate in EDGE_CANDIDATES:
         if candidate.exists():
             return candidate
@@ -40,7 +43,7 @@ def find_edge() -> Path:
     if located:
         return Path(located)
     raise FileNotFoundError(
-        "Microsoft Edge를 찾을 수 없습니다: " + ", ".join(str(p) for p in EDGE_CANDIDATES)
+        "Microsoft Edge 또는 Google Chrome을 찾을 수 없습니다: " + ", ".join(str(p) for p in EDGE_CANDIDATES)
     )
 
 
@@ -58,6 +61,11 @@ GUIDE_NOTICE = (
 HISTORY_NOTICE = (
     "이 안내서는 AI가 정리한 것입니다. 연대와 기원은 학설에 따라 다를 수 있으며, "
     "전승과 학계의 견해가 갈리는 곳은 본문에 밝혀 두었습니다."
+)
+SYNTHESIS_NOTICE = (
+    "이 문서는 AI가 여러 경전의 원문을 모아 정리한 것입니다. Claude가 초고를 쓰고 "
+    "Codex가 인용과 사실을 대조했으나, 해석이 갈리는 곳이 많으니 원전과 전문가의 "
+    "번역을 함께 보세요."
 )
 READING_NOTICE = (
     "이 안내서는 AI가 정리한 것입니다. 읽는 순서는 하나의 제안일 뿐 정답이 아니며, "
@@ -307,6 +315,24 @@ BOOKS = (
         kicker="불교 경전 읽기 안내",
         badge=GUIDE_BADGE,
         notice=READING_NOTICE,
+    ),
+    Book(
+        key="무와공",
+        source=ROOT / "불교_경전" / "무와_공.md",
+        output=OUTPUT_DIR / "무와_공.pdf",
+        title="무(無)와 공(空)",
+        subtitle="반야심경에서 여러 경전으로",
+        running_title="무와 공",
+        cover_text="非有非無",
+        paper_size="A4",
+        footer_text="초기경전·반야경·중론·유마·법화·화엄\n유식·여래장·선어록의 경문 종합",
+        cover_palette="silence",
+        cover_motif="enso",
+        cover_hanja="無空",
+        cover_mark="空",
+        kicker="불교 주제별 종합",
+        badge=GUIDE_BADGE,
+        notice=SYNTHESIS_NOTICE,
     ),
 )
 
@@ -1765,7 +1791,7 @@ def book_html(book: Book) -> str:
 def windows_path(path: Path) -> str:
     """Return the Windows form of a path, converting only when running on WSL."""
     resolved = str(path.resolve())
-    if not resolved.startswith("/"):
+    if not resolved.startswith("/") or shutil.which("wslpath") is None:
         return resolved
     result = subprocess.run(
         ["wslpath", "-w", resolved],
@@ -1777,6 +1803,8 @@ def windows_path(path: Path) -> str:
 
 
 def windows_file_uri(path: Path) -> str:
+    if shutil.which("wslpath") is None and str(path.resolve()).startswith("/"):
+        return path.resolve().as_uri()
     value = windows_path(path).replace("\\", "/")
     return "file:///" + quote(value, safe="/:~")
 
